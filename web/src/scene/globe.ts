@@ -44,7 +44,18 @@ export type Globe = ReturnType<typeof createGlobe>;
 
 export function createGlobe(canvas: HTMLCanvasElement, labels: HTMLElement, { land, map, places, districts, onPick, onHold, onAway, story }: Setup) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const sharp = Math.min(devicePixelRatio, 2);
+  let ratio = sharp; // while it moves
+  let ratioNow = sharp;
+  let slow = 0;
+  renderer.setPixelRatio(sharp);
+  /** Slower devices draw fewer pixels while the globe moves, and a sharp picture as soon as it rests. */
+  const resolution = (want: number) => {
+    if (want === ratioNow) return;
+    ratioNow = want;
+    renderer.setPixelRatio(want);
+    renderer.setSize(size.w, size.h, false);
+  };
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.01, 12);
   const lamp = new DirectionalLight('#ffffff', 1);
@@ -56,7 +67,7 @@ export function createGlobe(canvas: HTMLCanvasElement, labels: HTMLElement, { la
 
   // ---- the Earth
   const paint = { sea: new MeshLambertMaterial(), land: new MeshLambertMaterial(), top: new MeshLambertMaterial({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), side: new MeshLambertMaterial(), other: new MeshLambertMaterial({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), line: new LineBasicMaterial(), thin: new LineBasicMaterial({ transparent: true }), dash: new LineDashedMaterial({ dashSize: 0.006, gapSize: 0.005 }) };
-  const sea = new Mesh(new SphereGeometry(1, 128, 96), paint.sea);
+  const sea = new Mesh(new SphereGeometry(1, 112, 72), paint.sea);
   const shores = feature(land, land.objects[Object.keys(land.objects)[0]] as GeometryCollection) as unknown as { features: Feature<Polygon | MultiPolygon>[] };
   scene.add(sea, new Mesh(raised(shores.features.filter((f) => f.geometry).flatMap(rings), 1.0022, { most: 4 }), paint.land));
 
@@ -66,7 +77,7 @@ export function createGlobe(canvas: HTMLCanvasElement, labels: HTMLElement, { la
     vertexShader: 'varying vec3 n; varying vec3 p; void main(){ n = normalize(normalMatrix * normal); vec4 q = modelViewMatrix * vec4(position, 1.0); p = q.xyz; gl_Position = projectionMatrix * q; }',
     fragmentShader: 'uniform vec3 tint; uniform float strength; varying vec3 n; varying vec3 p; void main(){ float f = clamp(dot(normalize(n), normalize(p)), 0.0, 1.0); gl_FragColor = vec4(tint, strength * pow(smoothstep(0.0, 0.52, f), 2.2)); }',
   });
-  const air = new Mesh(new SphereGeometry(1.14, 96, 64), haze);
+  const air = new Mesh(new SphereGeometry(1.14, 72, 40), haze);
   scene.add(air);
 
   // ---- Pakistan
@@ -104,7 +115,7 @@ export function createGlobe(canvas: HTMLCanvasElement, labels: HTMLElement, { la
   });
   const headPaint = new MeshLambertMaterial();
   const stemPaint = new MeshBasicMaterial();
-  const heads = new InstancedMesh(new SphereGeometry(1, 24, 16), headPaint, pins.length);
+  const heads = new InstancedMesh(new SphereGeometry(1, 18, 12), headPaint, pins.length);
   const stems = new InstancedMesh(new CylinderGeometry(1, 1, 1, 8).translate(0, 0.5, 0), stemPaint, pins.length);
   for (const m of [heads, stems]) { m.frustumCulled = false; m.instanceMatrix.setUsage(DynamicDrawUsage); scene.add(m); }
   const ringPaint = new MeshBasicMaterial({ transparent: true, opacity: 0.9, depthWrite: false });
@@ -144,6 +155,11 @@ export function createGlobe(canvas: HTMLCanvasElement, labels: HTMLElement, { la
       if (calm()) p.pop.jump(p.pop.target);
       busy = p.pop.step(dt, 1e-3) || busy;
     }
+    if (before && dt < 0.25) {
+      slow = Math.min(12, Math.max(-60, slow + (dt > 0.024 ? 1 : -0.5)));
+      if (slow >= 12 && ratio > 0.7) { ratio = Math.max(0.7, ratio * 0.78); slow = 0; }
+    }
+    resolution(busy ? ratio : sharp);
     draw();
     if (busy && !gone) { before = ms; frame = requestAnimationFrame(tick); }
   }
@@ -575,6 +591,14 @@ export function createGlobe(canvas: HTMLCanvasElement, labels: HTMLElement, { la
     },
     /** For tests. */
     spot: (id: string) => { aim(); const p = pins.find((k) => k.id === id); return p ? onScreen(p.head) : null; },
+    /** Milliseconds for each of n pictures, including the graphics card's part. */
+    cost(n: number) {
+      const gl = renderer.getContext();
+      const px = new Uint8Array(4);
+      const t = performance.now();
+      for (let i = 0; i < n; i++) { draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
+      return { ms: (performance.now() - t) / n, ratio, ...renderer.info.render };
+    },
     view: () => ({ lon: now.lon.value, lat: now.lat.value, d: distance() }),
   };
   seen.observe(canvas);
