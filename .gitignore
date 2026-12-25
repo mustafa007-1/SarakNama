@@ -1,0 +1,10 @@
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+# The raw crash records describe real people. They are never published here.
+data/raw/*
+!data/raw/README.md

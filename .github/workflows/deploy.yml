@@ -1,0 +1,67 @@
+# Reads the Rescue 1122 totals twice a week, tests everything and puts the site online.
+name: Update and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 2 * * 1,4' # Monday and Thursday, 07:23 in Pakistan
+  workflow_dispatch:
+
+permissions:
+  contents: write # saves new totals
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: web/package-lock.json }
+
+      # If the page is down or looks wrong, the site goes online with the last good totals.
+      - name: Read the Rescue 1122 totals
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scripts/update_rescue.py
+
+      - name: Test the data
+        run: |
+          python -m unittest discover -s tests
+          python scripts/update_rescue.py --build
+
+      - name: Test and build the site
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Save new totals
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshots web/public/data/districts.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Rescue 1122 totals, $(date -u +%F)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web/dist }
+      - id: pages
+        uses: actions/deploy-pages@v4

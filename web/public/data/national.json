@@ -1,0 +1,34 @@
+{
+  "rescue": [
+    { "year": "2023", "crashes": 420387, "deaths": 3967 },
+    { "year": "2024", "crashes": 467561, "deaths": 4139 },
+    { "year": "2025", "crashes": 482870, "deaths": 4791, "partial": true }
+  ],
+  "police2024": [
+    { "id": "Punjab", "fatal": 2298, "nonfatal": 2465 },
+    { "id": "Khyber Pakhtunkhwa", "fatal": 880, "nonfatal": 2443 },
+    { "id": "Sindh", "fatal": 558, "nonfatal": 344 },
+    { "id": "Azad Jammu and Kashmir", "fatal": 111, "nonfatal": 298 },
+    { "id": "Balochistan", "fatal": 175, "nonfatal": 169 },
+    { "id": "Islamabad", "fatal": 128, "nonfatal": 199 },
+    { "id": "Gilgit-Baltistan", "fatal": 81, "nonfatal": 205 }
+  ],
+  "yearly": [
+    { "year": "2006-07", "at": 2007, "killed": 5465, "injured": 12875 },
+    { "year": "2007-08", "at": 2008, "killed": 5615, "injured": 12096 },
+    { "year": "2008-09", "at": 2009, "killed": 4907, "injured": 11037 },
+    { "year": "2009-10", "at": 2010, "killed": 5280, "injured": 11173 },
+    { "year": "2010-11", "at": 2011, "killed": 5271, "injured": 11383 },
+    { "year": "2011-12", "at": 2012, "killed": 4758, "injured": 10145 },
+    { "year": "2012-13", "at": 2013, "killed": 4719, "injured": 9710 },
+    { "year": "2013-14", "at": 2014, "killed": 4348, "injured": 9777 },
+    { "year": "2014-15", "at": 2015, "killed": 3954, "injured": 9661 },
+    { "year": "2015-16", "at": 2016, "killed": 4448, "injured": 11544 },
+    { "year": "2016-17", "at": 2017, "killed": 5047, "injured": 12696 },
+    { "year": "2017-18", "at": 2018, "killed": 5948, "injured": 14489 },
+    { "year": "2018-19", "at": 2019, "killed": 5932, "injured": 13219 },
+    { "year": "2019-20", "at": 2020, "killed": 5436, "injured": 12317 },
+    { "year": "2022", "at": 2022, "killed": 5020, "injured": 11187 },
+    { "year": "2023", "at": 2023, "killed": 5902, "injured": 11164 }
+  ]
+}
