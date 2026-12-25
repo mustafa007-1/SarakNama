@@ -52,6 +52,22 @@ export interface National {
   police2024: { id: string; fatal: number; nonfatal: number }[];
   yearly: { year: string; at: number; killed: number; injured: number }[];
 }
+export interface NewsCrash {
+  date: string;
+  killed: number;
+  injured: number | null;
+  kind: 'fall' | 'collision' | 'fire' | 'overturn' | 'water' | 'train' | null;
+  source: string;
+}
+export interface CrashPlace {
+  id: string;
+  en: string;
+  ur: string;
+  /** longitude, latitude; the area, not the spot */
+  at: [number, number];
+  /** newest first */
+  crashes: NewsCrash[];
+}
 interface Score {
   value: number;
   low: number;
@@ -74,6 +90,8 @@ interface Files {
   'national.json': National;
   'scores.json': Scores;
   'map.json': Topology;
+  'land.json': Topology;
+  'crashes.json': { checked: string; places: CrashPlace[] };
 }
 
 const kept = new Map<string, Promise<unknown>>();

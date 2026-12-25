@@ -5,7 +5,7 @@
 <p align="center">Road crashes in Pakistan, explained with real rescue records.</p>
 <p align="center"><b><a href="https://mustafa007-1.github.io/SarakNama/">Open the app</a></b></p>
 
-![The crash check: a 3D highway whose overhead sign shows the estimate](docs/check.jpg)
+![The home page: a 3D globe with a pin for each of Pakistan's deadliest crashes](docs/home.jpg)
 
 Trucks were involved for 4% of the people Rescue 1122 attended in Rawalpindi, and for 38% of those who died. SarakNama lets anyone find patterns like this, in English or Urdu, on a phone or a computer, and without a connection after the first visit.
 
@@ -13,18 +13,35 @@ Trucks were involved for 4% of the people Rescue 1122 attended in Rawalpindi, an
 
 | Page | What you can do |
 |---|---|
+| **Home** | Scroll from the whole Earth down to Pakistan, to one crash, and up to the districts. The globe follows the scroll |
+| **Globe** | Spin and zoom a 3D globe with 65 crashes that killed 10 people or more, in 53 places, each with its news report. Switch to all 37 Punjab districts, raised by their crash rate |
 | **Crash check** | Choose the vehicles, time, weather and person. Two models show how many of 1,000 people would die or be badly hurt, next to what really happened in crashes with the same vehicles |
 | **Braking** | Drive a motorbike, car, bus or truck towards a broken-down rickshaw and see whether you stop |
 | **Map** | Compare road crashes in all 37 Punjab districts, and police records with rescue records |
 | **Patterns** | See who gets hurt, when and how, for any vehicle, age group or time of day |
 | **Data** | Read how the models were tested and what they cannot tell you, and download everything |
 
-The road scene is a moving 3D highway that follows your choices, with a truck-art truck, a rickshaw, a donkey cart and a kilometre stone. Every model in it is drawn in code.
+The road and the globe are both drawn in code with Three.js. There are no map tiles and no outside services.
 
 <p>
-  <img src="docs/map.jpg" width="49%" alt="Crash rates by district in Punjab">
-  <img src="docs/urdu.jpg" width="49%" alt="The crash check in Urdu, at night">
+  <img src="docs/check.jpg" width="49%" alt="The crash check: a 3D highway whose overhead sign shows the estimate">
+  <img src="docs/globe.jpg" width="49%" alt="Punjab districts raised by their crash rate, in dark colours">
 </p>
+
+### Gestures
+
+| On a phone | On a computer | What it does |
+|---|---|---|
+| Drag, pinch | Drag, scroll | Spin and zoom the globe |
+| Double tap | Double click | Zoom in on that point |
+| Tap, then hold and slide | | Zoom with one thumb |
+| Tap a pin | Click a pin | Open the place |
+| Hold a pin | Right click | Share it or open it in Maps |
+| Drag the sheet up or down | | Three heights: low, half, full |
+| Swipe the sheet sideways | Previous and next buttons | Move to the next place |
+| | Arrow keys, + and −, Home, Escape | The same without a mouse |
+
+Every gesture also has a button or a list next to it. Movement stops for people who ask their device for less motion.
 
 ## How good are the models?
 
@@ -39,7 +56,7 @@ Both learned from 36,960 people (2020 to 2022) and were tested on 9,227 people f
 
 The models are useful for deaths and weak for injuries. Which vehicles were involved matters far more than anything else, and weather hardly matters. The site therefore shows chances, never a single label. The label "lightly hurt" would be right most of the time and tell nobody anything.
 
-**Limits.** The records cover one district and only crashes where someone called 1122. They do not say who was driving or walking, who wore a helmet, or who died later in hospital. For study only.
+**Limits.** The globe's list comes from news reports. It is not complete, and its pins show the area of a crash, not the exact spot. The model's records cover one district and only crashes where someone called 1122. They do not say who was driving or walking, who wore a helmet, or who died later in hospital. For study only.
 
 ## Run it
 
@@ -82,8 +99,9 @@ data/       saved district totals and the 2023 census
 tests/      tests for the updater
 web/        the app: React, TypeScript, Three.js, Vite. No server is needed
   src/model/    the same two models, running in the browser
-  src/scene/    the 3D highway and its vehicles
+  src/scene/    the 3D highway, its vehicles and the globe
   src/pages/    one file for each page
+  src/sheet.tsx, src/spring.ts    the sheets, menus and spring movement
 ```
 
 ## Credits

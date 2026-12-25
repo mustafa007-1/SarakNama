@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react';
 import { useFiles } from '../data';
 import { hourName, type Key, num, useT } from '../i18n';
-import { Dice, Share, VehicleIcon } from '../icons';
+import { Chevron, Dice, Share, VehicleIcon } from '../icons';
 import { AGES, type Age, CAUSES, type Cause, type Crash, isNight, type Vehicle, VEHICLES, type Weather, WEATHERS } from '../model/features';
 import { alike, changes, estimate, perThousand } from '../model/predict';
 import { RoadView } from '../RoadView';
 import { crashToQuery, queryToCrash, setQuery } from '../route';
+import { share } from '../share';
+import { Modal, useMedia } from '../sheet';
+import { tick } from '../spring';
 import { Choice, Ready, Select, Slider } from '../ui';
 
 const pick = <X,>(list: readonly X[]) => list[Math.floor(Math.random() * list.length)];
@@ -29,6 +32,8 @@ export function Check({ query }: { query: string }) {
   const files = useFiles('model.json');
   const crash = useMemo(() => queryToCrash(query), [query]);
   const [said, setSaid] = useState('');
+  const [open, setOpen] = useState(false);
+  const roomy = useMedia('(min-width: 1020px)');
   const set = (part: Partial<Crash>) => {
     setSaid('');
     setQuery('check', crashToQuery({ ...crash, ...part }));
@@ -54,19 +59,13 @@ export function Check({ query }: { query: string }) {
     rtl: lang === 'ur',
   };
 
-  const share = async () => {
-    const link = { title: 'SarakNama', text: `${sign.big}: ${sign.small}`, url: location.href };
-    try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share(link);
-      else {
-        await navigator.clipboard.writeText(link.url);
-        setSaid(t('shared'));
-      }
-    } catch (e) {
-      if ((e as Error).name !== 'AbortError') setSaid(t('shareFail'));
-    }
+  const send = async () => {
+    const did = await share(`${sign.big}: ${sign.small}`);
+    if (did === 'copied') setSaid(t('shared'));
+    if (did === 'failed') setSaid(t('shareFail'));
   };
   const surprise = () => {
+    tick(14);
     const vehicles: Crash['vehicles'] = { [pick(['motorbike', 'motorbike', 'car', 'rickshaw', 'bicycle', 'cart'] as const)]: 1 };
     if (Math.random() < 0.8) vehicles[pick(['car', 'van', 'bus', 'truck', 'tractor', 'motorbike', 'other', 'train'] as const)] = 1;
     set({ vehicles, hour: Math.floor(Math.random() * 24), weather: pick(WEATHERS), age: pick(AGES), female: Math.random() < 0.3, cause: pick(CAUSES.slice(0, 5)), month: pick([1, 4, 7, 10]), weekday: pick([1, 5]), people: pick([1, 1, 2, 3]) });
@@ -76,6 +75,19 @@ export function Check({ query }: { query: string }) {
     const name = c.vehicle ? t(`v_${c.vehicle}` as Key) : '';
     return t(`ch_${c.key}` as Key, { v: lang === 'en' ? name.toLowerCase() : name });
   };
+
+  const rest = (
+      <>
+        <Choice label={t('age')} value={crash.age} options={AGES.map((a) => [a, t(`a_${a}` as Key)] as [Age, string])} onChange={(age) => set({ age })} />
+        <Choice label={t('sex')} value={crash.female ? 'f' : 'm'} options={[['m', t('male')], ['f', t('female')]]} onChange={(s) => set({ female: s === 'f' })} />
+        <Choice label={t('dayType')} value={crash.weekday >= 5 ? 5 : 1} options={[[1, t('weekday')], [5, t('weekend')]]} onChange={(weekday) => set({ weekday })} />
+        <Choice label={t('people')} value={Math.min(3, crash.people)} options={[[1, t('p1')], [2, t('p2')], [3, t('p3')]]} onChange={(people) => set({ people })} />
+        <Choice label={t('season')} value={crash.month} options={[[1, t('winter')], [4, t('spring')], [7, t('summer')], [10, t('autumn')]]} onChange={(month) => set({ month })} />
+        <Select label={t('cause')} value={crash.cause} onChange={(cause) => set({ cause: cause as Cause })}>
+          {CAUSES.map((c) => <option key={c} value={c}>{t(`c_${c}` as Key)}</option>)}
+        </Select>
+      </>
+  );
 
   return (
     <div className="check">
@@ -92,9 +104,9 @@ export function Check({ query }: { query: string }) {
             <b className="dot died">{deaths(answer.e.both[2])}</b> {t('died')} <b className="dot serious">{num(answer.counts[1])}</b> {t('serious')} <span>/ 1,000</span>
           </p>
         )}
-        <fieldset className="field wide">
+        <fieldset className="field">
           <legend>{t('involved')}</legend>
-          <div className="vehicles">
+          <div className="vehicles scroll">
             {VEHICLES.map((v) => (
               <label key={v}>
                 <input type="checkbox" checked={present.includes(v)} onChange={() => toggle(v)} />
@@ -109,20 +121,18 @@ export function Check({ query }: { query: string }) {
         </fieldset>
         <Slider label={t('hour')} text={hourName(crash.hour, lang)} value={crash.hour} min={0} max={23} onChange={(hour) => set({ hour })} />
         <Choice label={t('weather')} value={crash.weather} options={WEATHERS.map((w) => [w, t(w)] as [Weather, string])} onChange={(weather) => set({ weather })} />
-        <Choice wide label={t('age')} value={crash.age} options={AGES.map((a) => [a, t(`a_${a}` as Key)] as [Age, string])} onChange={(age) => set({ age })} />
-        <Choice label={t('sex')} value={crash.female ? 'f' : 'm'} options={[['m', t('male')], ['f', t('female')]]} onChange={(s) => set({ female: s === 'f' })} />
-        <Choice label={t('dayType')} value={crash.weekday >= 5 ? 5 : 1} options={[[1, t('weekday')], [5, t('weekend')]]} onChange={(weekday) => set({ weekday })} />
-        <Choice label={t('people')} value={Math.min(3, crash.people)} options={[[1, t('p1')], [2, t('p2')], [3, t('p3')]]} onChange={(people) => set({ people })} />
-        <Choice label={t('season')} value={crash.month} options={[[1, t('winter')], [4, t('spring')], [7, t('summer')], [10, t('autumn')]]} onChange={(month) => set({ month })} />
-        <Select label={t('cause')} value={crash.cause} onChange={(cause) => set({ cause: cause as Cause })}>
-          {CAUSES.map((c) => <option key={c} value={c}>{t(`c_${c}` as Key)}</option>)}
-        </Select>
+        {roomy ? rest : (
+          <button type="button" className="row-button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+            <span><b>{t('details')}</b><small>{[t(`a_${crash.age}` as Key), t(crash.female ? 'female' : 'male'), t(`c_${crash.cause}` as Key)].join(lang === 'ur' ? '، ' : ', ')}</small></span><Chevron />
+          </button>
+        )}
         <div className="buttons">
           <button type="button" className="button" onClick={surprise}><Dice />{t('surprise')}</button>
-          <button type="button" className="button" onClick={share}><Share />{t('share')}</button>
+          <button type="button" className="button" onClick={send}><Share />{t('share')}</button>
         </div>
         <p className="said" role="status">{said}</p>
       </form>
+      {open && !roomy && <Modal title={t('details')} onClose={() => setOpen(false)}><div className="panel plain">{rest}</div></Modal>}
 
       <section className="result" aria-live="polite" aria-atomic="true">
         <Ready from={files}>
@@ -153,13 +163,13 @@ export function Check({ query }: { query: string }) {
         <section className="changes">
           <h2>{t('changeTitle')}</h2>
           <p className="lead">{t('changeLead')}</p>
-          <ul>
+          <ul className="rows list">
             {answer.changes.map((c) => (
               <li key={c.key + (c.vehicle ?? '')}>
-                <button type="button" onClick={() => set(c.crash)}>
+                <button type="button" onClick={() => { tick(); set(c.crash); }}>
                   <span>{changeText(c)}</span>
                   <span className="was">{deaths(answer.e.both[2])}</span>
-                  <b className={c.died > answer.e.both[2] ? 'up' : 'down'}>{deaths(c.died)}</b>
+                  <b className={c.died > answer.e.both[2] ? 'up' : 'down'}>{deaths(c.died)}</b><Chevron />
                 </button>
               </li>
             ))}

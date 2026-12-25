@@ -3,6 +3,7 @@ import { brake, type Braker, type Drive, type Driver, GRIP, REACTION, safeSpeed,
 import { useFiles } from '../data';
 import { type Key, num, pct, useT } from '../i18n';
 import { RoadView } from '../RoadView';
+import { tick } from '../spring';
 import { Choice, Slider } from '../ui';
 
 export function Brake() {
@@ -44,15 +45,15 @@ export function Brake() {
         <p className="lead">{t('brakeLead', { p: speeding === null ? '…' : pct(speeding) })}</p>
       </header>
       <div className="road-box" ref={road}>
-        <RoadView drive={drive} hour={10} playing={plays} onDone={() => setState('done')} sign={{ big: t('kmh', { n: drive.kmh }), small: t(drive.surface), rtl: lang === 'ur' }} />
+        <RoadView drive={drive} hour={10} playing={plays} onDone={() => { setState('done'); tick(r.stops ? 12 : 60); }} sign={{ big: t('kmh', { n: drive.kmh }), small: t(drive.surface), rtl: lang === 'ur' }} />
         {state === 'done' && <p className={`outcome ${r.stops ? 'good' : 'bad'}`}>{r.stops ? t('stops', { n: spare }) : t('hits', { n: hit })}</p>}
       </div>
       <form className="panel" onSubmit={(e) => { e.preventDefault(); go(); }}>
         <Slider label={t('speed')} text={t('kmh', { n: drive.kmh })} value={drive.kmh} min={20} max={130} step={5} onChange={(kmh) => set({ kmh })} />
         <Slider label={t('gap')} text={t('m', { n: drive.gap })} value={drive.gap} min={10} max={150} step={5} onChange={(gap) => set({ gap })} />
-        <Choice wide label={t('vehicle')} value={drive.vehicle} options={(['motorbike', 'car', 'bus', 'truck'] as Braker[]).map((v) => [v, t(`v_${v}` as Key)])} onChange={(vehicle) => set({ vehicle })} />
+        <Choice label={t('vehicle')} value={drive.vehicle} options={(['motorbike', 'car', 'bus', 'truck'] as Braker[]).map((v) => [v, t(`v_${v}` as Key)])} onChange={(vehicle) => set({ vehicle })} />
         <Choice label={t('surface')} value={drive.surface} options={(Object.keys(GRIP.car) as Surface[]).map((v) => [v, t(v)])} onChange={(surface) => set({ surface })} />
-        <Choice wide label={t('driver')} value={drive.driver} options={(Object.keys(REACTION) as Driver[]).map((v) => [v, t(v)])} onChange={(driver) => set({ driver })} />
+        <Choice label={t('driver')} value={drive.driver} options={(Object.keys(REACTION) as Driver[]).map((v) => [v, t(v)])} onChange={(driver) => set({ driver })} />
         <button type="submit" className="button strong" disabled={state === 'running'}>{t(state === 'running' ? 'braking' : state === 'done' ? 'again' : 'brakeNow')}</button>
       </form>
       <section className="result" aria-live="polite" aria-atomic="true">
@@ -63,8 +64,8 @@ export function Brake() {
           <span className={`there${drive.gap / reach > 0.5 ? ' late' : ''}`} style={{ insetInlineStart: share(drive.gap) }}><em>{t('rickshawAt')}, {t('m', { n: drive.gap })}</em></span>
         </div>
         <ul className="keys">
-          <li><i className="think" />{t('thinking')}: <b>{t('m', { n: num(r.thinking, 1) })}</b></li>
-          <li><i className="slow" />{t('brakingPart')}: <b>{t('m', { n: num(r.braking, 1) })}</b></li>
+          <li><i className="think" />{t('thinking')} <b>{t('m', { n: num(r.thinking, 1) })}</b></li>
+          <li><i className="slow" />{t('brakingPart')} <b>{t('m', { n: num(r.braking, 1) })}</b></li>
         </ul>
         <p>{r.stops ? t('stopsNote', { n: need, g: drive.gap }) : <>{t('hitsNote', { n: need, g: drive.gap })} {t('hitsLike', { n: num((r.hitKmh / 3.6) ** 2 / 19.62, 1) })}</>}</p>
         <p><b>{safe ? t('safe', { n: safe }) : t('safeNone')}</b></p>

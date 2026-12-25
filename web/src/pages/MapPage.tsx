@@ -2,10 +2,12 @@ import { geoMercator, geoPath } from 'd3-geo';
 import { useMemo, useState } from 'react';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
-import { type District, type Districts, type National, type Shapes, useFiles } from '../data';
+import { type Districts, type National, type Shapes, useFiles } from '../data';
+import { DistrictFacts } from '../DistrictFacts';
 import { dayName, type Key, num, pct, useT } from '../i18n';
 import { placeName } from '../places';
-import { Bars, Figure, Ready, Table } from '../ui';
+import { CloseButton } from '../sheet';
+import { Bars, Choice, Figure, Ready, Table } from '../ui';
 
 type Metric = 'rate' | 'crashes' | 'share';
 /** Two long names side by side need to step apart. */
@@ -57,26 +59,6 @@ function PunjabMap({ topology, data, metric, chosen, onChoose }: { topology: Top
         })}
       </svg>
       <ol className="scale" dir="ltr">{edges.slice(0, -1).map((e, i) => <li key={i}><i className={`s${i}`} />{i === 4 ? `${show(e)}+` : `${show(e)}`}</li>)}</ol>
-    </div>
-  );
-}
-
-function DistrictCard({ d, data, onClose }: { d: District; data: Districts; onClose: () => void }) {
-  const { lang, t } = useT();
-  const rank = 1 + data.districts.filter((o) => o.rate > d.rate).length;
-  return (
-    <div className="district-card" aria-live="polite">
-      <button type="button" className="close" onClick={onClose} aria-label={t('close')}>×</button>
-      <h2>{placeName(d.id, lang)}</h2>
-      <p className="big"><b>{num(d.rate, 1)}</b> {t('perMonth')}</p>
-      <dl>
-        <dt>{t('rankLabel')}</dt><dd>{t('rank', { a: rank, b: data.districts.length })}</dd>
-        <dt>{t('crashesIn', { d: data.days })}</dt><dd>{num(d.crashes)}</dd>
-        <dt>{t('perDay')}</dt><dd>{num(d.perDay, 1)}</dd>
-        <dt>{t('byShare')}</dt><dd>{pct(d.share)}</dd>
-        <dt>{t('since')}</dt><dd>{num(d.since2004)}</dd>
-        <dt>{t('population')}</dt><dd>{num(d.people)}</dd>
-      </dl>
     </div>
   );
 }
@@ -140,14 +122,17 @@ export function MapPage() {
             </header>
             <section className="map-area">
               <div>
-                <div className="tabs" role="group" aria-label={t('show')}>
-                  {(Object.keys(names) as Metric[]).map((m) => <button key={m} type="button" aria-pressed={m === metric} onClick={() => setMetric(m)}>{t(names[m])}</button>)}
-                </div>
+                <Choice quiet label={t('show')} value={metric} options={(Object.keys(names) as Metric[]).map((m) => [m, t(names[m])])} onChange={setMetric} />
                 <p className="unit">{units[metric]}</p>
                 <PunjabMap topology={f['map.json']} data={data} metric={metric} chosen={chosen} onChoose={setChosen} />
               </div>
               <div className="map-side">
-                {d ? <DistrictCard d={d} data={data} onClose={() => setChosen(null)} /> : <p className="pick">{t('pick')}</p>}
+                {d ? (
+                  <div className="district-card" aria-live="polite">
+                    <div className="sheet-title"><h2>{placeName(d.id, lang)}</h2><CloseButton onClick={() => setChosen(null)} /></div>
+                    <DistrictFacts d={d} data={data} />
+                  </div>
+                ) : <p className="pick">{t('pick')}</p>}
                 <h2 className="small">{t('ranking')}</h2>
                 <ol className="ranking" tabIndex={0} aria-label={t('ranking')}>
                   {sorted.map((k) => (

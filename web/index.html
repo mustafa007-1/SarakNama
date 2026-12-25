@@ -3,10 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>SarakNama: road crashes in Pakistan, explained with real records</title>
-    <meta name="description" content="See how deadly a crash is, test your braking, and find where crashes happen in Punjab. Built from 46,187 real Rescue 1122 records. Free and open source." />
+    <title>SarakNama: road crashes in Pakistan</title>
+    <meta name="description" content="A 3D globe of Pakistan's deadliest road crashes, a crash check built from 46,187 real Rescue 1122 records, and a braking test. In English and Urdu. Free and open source." />
     <meta name="author" content="Mustafa Waheed" />
-    <meta name="theme-color" content="#00573f" />
+    <meta name="apple-mobile-web-app-title" content="SarakNama" />
+    <meta name="theme-color" content="#f2f2f7" />
     <link rel="canonical" href="https://mustafa007-1.github.io/SarakNama/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="SarakNama: road crashes in Pakistan" />
@@ -21,6 +22,7 @@
       try {
         var r = document.documentElement, l = localStorage.getItem('lang');
         r.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.querySelector('meta[name=theme-color]').content = r.dataset.theme === 'dark' ? '#000000' : '#f2f2f7';
         if (l === 'ur') { r.lang = 'ur'; r.dir = 'rtl'; }
       } catch (e) {}
     </script>

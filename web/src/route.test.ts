@@ -15,3 +15,9 @@ it('a shared link opens the same crash', () => {
 it('a broken link opens the usual crash instead of failing', () => {
   for (const q of ['', 'h=99&m=x&v=rocket&w=hail&a=5&p=-1', 'h=3.5', '%%%']) expect(r.queryToCrash(q)).toEqual(r.USUAL);
 });
+
+it('a shared pin or district opens again', () => {
+  expect(r.readHome(r.homeQuery({ layer: 'districts', at: 'Dera Ghazi Khan' }))).toEqual({ layer: 'districts', at: 'Dera Ghazi Khan' });
+  expect(r.readHome(r.homeQuery({ layer: 'crashes', at: 'babusar' }))).toEqual({ layer: 'crashes', at: 'babusar' });
+  expect(r.readHome('show=%%%')).toEqual({ layer: 'crashes', at: null });
+});

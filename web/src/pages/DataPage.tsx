@@ -6,6 +6,7 @@ const REPO = 'https://github.com/mustafa007-1/SarakNama';
 const SOURCES = [
   'https://doi.org/10.7910/DVN/4VGTDR', 'https://www.rescue.gov.pk/performance.aspx', 'https://tribune.com.pk/story/2584124/road-accidents-see-steep-rise',
   'https://www.thenews.com.pk/print/1301550-2024-saw-33pc-fewer-accidents-than-2023', 'http://www.ntrc.gov.pk/pakistan-3/', 'https://en.wikipedia.org/wiki/List_of_districts_in_Punjab,_Pakistan', 'https://www.geoboundaries.org',
+  'https://en.wikipedia.org/wiki/List_of_traffic_collisions_(2000%E2%80%93present)', 'https://www.naturalearthdata.com',
 ];
 const EXTRA: Record<number, [string, string]> = {
   0: ['Kaggle', 'https://www.kaggle.com/datasets/irakozekelly/road-traffic-accident-dataset-pakistan'], 1: ['Pakistan Era', 'https://pakera.pk/rescue-1122-punjab-emergencies-per-day-road-crashes-district-statistics/'], 4: ['Wikipedia', 'https://en.wikipedia.org/wiki/Traffic_collisions_in_Pakistan'],
@@ -82,7 +83,7 @@ export function DataPage() {
         <h2>{t('getTitle')}</h2>
         <p className="lead">{t('getLead')}</p>
         <div className="downloads">
-          {(['districts', 'patterns', 'national', 'model', 'scores'] as const).map((k) => <a key={k} className="button" href={`${import.meta.env.BASE_URL}data/${k}.json`} download={`saraknama-${k}.json`}>{t(`d_${k}`)} <small>JSON</small></a>)}
+          {(['crashes', 'districts', 'patterns', 'national', 'model', 'scores'] as const).map((k) => <a key={k} className="button" href={`${import.meta.env.BASE_URL}data/${k}.json`} download={`saraknama-${k}.json`}>{t(`d_${k}`)} <small>JSON</small></a>)}
           <a className="button strong" href={REPO} target="_blank" rel="noreferrer">{t('code')}</a>
         </div>
       </section>

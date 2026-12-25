@@ -18,6 +18,7 @@ const Line = ({ children, ...rest }: { children: ReactNode } & SVGProps<SVGSVGEl
   </svg>
 );
 export const PageIcon = {
+  home: () => <Line><path d="M4 11 12 4l8 7M6 9.500V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9.500" /><path d="M10 20v-5.500h4V20" /></Line>,
   check: () => <Line><path d="M12 3.5 21.5 20h-19z" /><path d="M12 10v4.5M12 17.2v.1" /></Line>,
   brake: () => <Line><circle cx="12" cy="12" r="5.2" /><path d="M5 5.5a9.3 9.3 0 0 0 0 13M19 5.5a9.3 9.3 0 0 1 0 13M12 9.6V12M12 14.4v.1" /></Line>,
   map: () => <Line><path d="m3.5 6.5 5.5-2 6 2.5 5.5-2v12.5l-5.5 2-6-2.5-5.5 2zM9 4.5V17M15 7v12.5" /></Line>,
@@ -29,6 +30,13 @@ export const Moon = () => <Line width="19" height="19"><path d="M20 14.300A8.300
 export const Sun = () => <Line width="19" height="19"><circle cx="12" cy="12" r="4" /><path d="M12 2.800v2M12 19.200v2M2.800 12h2M19.200 12h2M5.500 5.500l1.400 1.400M17.100 17.100l1.400 1.400M5.500 18.500l1.400-1.400M17.100 6.900l1.400-1.400" /></Line>;
 export const Share = () => <Line width="18" height="18"><path d="M12 15V3.500M8 7l4-3.500L16 7M5 12v7.500h14V12" /></Line>;
 export const Dice = () => <Line width="18" height="18"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8.500 8.500v.1M15.500 8.500v.1M12 12v.1M8.500 15.500v.1M15.500 15.500v.1" strokeWidth="2.400" /></Line>;
+
+export const Search = () => <Line width="18" height="18"><circle cx="10.500" cy="10.500" r="6.500" /><path d="m15.500 15.500 5 5" /></Line>;
+export const Close = () => <Line width="16" height="16" strokeWidth="2.600"><path d="m6 6 12 12M18 6 6 18" /></Line>;
+export const Chevron = () => <svg className="chevron" width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m1.500 1.500 6 6-6 6" /></svg>;
+export const Outside = () => <Line width="16" height="16"><path d="M8 5.500H5.500v13h13V16M12.500 4.500h7v7M19.500 4.500 11 13" /></Line>;
+export const Pin = () => <Line width="18" height="18"><path d="M12 21.500s7-6 7-11.500a7 7 0 0 0-14 0c0 5.500 7 11.500 7 11.500z" /><circle cx="12" cy="10" r="2.500" /></Line>;
+export const Frame = () => <Line width="20" height="20"><path d="M4 9V5.500A1.500 1.500 0 0 1 5.500 4H9M15 4h3.500A1.500 1.500 0 0 1 20 5.500V9M20 15v3.500a1.500 1.500 0 0 1-1.500 1.500H15M9 20H5.500A1.500 1.500 0 0 1 4 18.500V15" /><circle cx="12" cy="12" r="2.200" /></Line>;
 
 const wheel = (x: number, r = 3.4, y = 20.600) => <><circle cx={x} cy={y - (r - 3.4)} r={r} /><circle cx={x} cy={y - (r - 3.4)} r={r * 0.42} fill="var(--chip, #fff)" /></>;
 const SHAPES: Record<Vehicle, ReactNode> = {

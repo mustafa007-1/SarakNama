@@ -11,14 +11,14 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'], maximumFileSizeToCacheInBytes: 4_000_000, runtimeCaching: [] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,webp,json,woff2}'], maximumFileSizeToCacheInBytes: 4_000_000, runtimeCaching: [] },
       manifest: {
         name: 'SarakNama',
         short_name: 'SarakNama',
         description: "Pakistan's road crashes, explained with real rescue records.",
         lang: 'en',
-        theme_color: '#00573f',
-        background_color: '#f4f7f5',
+        theme_color: '#f2f2f7',
+        background_color: '#f2f2f7',
         display: 'standalone',
         start_url: './',
         icons: [

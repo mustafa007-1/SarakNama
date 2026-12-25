@@ -1,0 +1,1043 @@
+{
+ "checked": "2026-12-25",
+ "places": [
+  {
+   "id": "abbottabad",
+   "en": "Abbottabad",
+   "ur": "ایبٹ آباد",
+   "at": [
+    73.21,
+    34.15
+   ],
+   "crashes": [
+    {
+     "date": "2003-10-21",
+     "killed": 20,
+     "injured": 35,
+     "kind": "fall",
+     "source": "https://www.abc.net.au/news/2003-10-21/passengers-killed-in-pakistan-bus-accident/1496368"
+    }
+   ]
+  },
+  {
+   "id": "kak-pul",
+   "en": "Kak Pul, Islamabad",
+   "ur": "کاک پل، اسلام آباد",
+   "at": [
+    73.14,
+    33.56
+   ],
+   "crashes": [
+    {
+     "date": "2004-06-16",
+     "killed": 40,
+     "injured": 10,
+     "kind": "collision",
+     "source": "https://apnews.com/article/864e7a982ad803171c71eb725deb44e2"
+    }
+   ]
+  },
+  {
+   "id": "chaman",
+   "en": "Near Chaman",
+   "ur": "چمن کے قریب",
+   "at": [
+    66.44,
+    30.92
+   ],
+   "crashes": [
+    {
+     "date": "2011-06-06",
+     "killed": 14,
+     "injured": 10,
+     "kind": "fall",
+     "source": "https://www.cbc.ca/news/world/pakistan-minibus-crash-kills-14-1.1035557"
+    }
+   ]
+  },
+  {
+   "id": "kallar-kahar",
+   "en": "Kallar Kahar, M-2 motorway",
+   "ur": "کلر کہار، موٹروے ایم 2",
+   "at": [
+    72.7,
+    32.78
+   ],
+   "crashes": [
+    {
+     "date": "2023-02-19",
+     "killed": 15,
+     "injured": 64,
+     "kind": "fall",
+     "source": "https://www.geo.tv/latest/471856-15-dead-over-60-injured-in-deadly-bus-crash-near-chakwal"
+    },
+    {
+     "date": "2011-09-27",
+     "killed": 37,
+     "injured": 70,
+     "kind": "overturn",
+     "source": "https://tribune.com.pk/story/260923/six-killed-as-bus-carrying-school-children-overturns-on-motorway/"
+    }
+   ]
+  },
+  {
+   "id": "thatta",
+   "en": "Near Thatta",
+   "ur": "ٹھٹہ کے قریب",
+   "at": [
+    67.92,
+    24.75
+   ],
+   "crashes": [
+    {
+     "date": "2011-11-13",
+     "killed": 23,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://dominicanewsonline.com/news/homepage/news/international-news/passenger-van-crashes-head-on-into-bus-in-southern-pakistan-killing-23/"
+    }
+   ]
+  },
+  {
+   "id": "kahuta",
+   "en": "Kahuta",
+   "ur": "کہوٹہ",
+   "at": [
+    73.38,
+    33.58
+   ],
+   "crashes": [
+    {
+     "date": "2012-06-03",
+     "killed": 25,
+     "injured": 60,
+     "kind": "fall",
+     "source": "https://www.dawn.com/news/723809/newspaper/column"
+    }
+   ]
+  },
+  {
+   "id": "bahawalpur",
+   "en": "Bahawalpur",
+   "ur": "بہاولپور",
+   "at": [
+    71.68,
+    29.4
+   ],
+   "crashes": [
+    {
+     "date": "2012-10-30",
+     "killed": 26,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://www.aljazeera.com/news/2012/10/30/dozens-killed-in-pakistan-road-crash"
+    }
+   ]
+  },
+  {
+   "id": "charsadda",
+   "en": "Near Charsadda",
+   "ur": "چارسدہ کے قریب",
+   "at": [
+    71.73,
+    34.15
+   ],
+   "crashes": [
+    {
+     "date": "2013-02-22",
+     "killed": 19,
+     "injured": 16,
+     "kind": "water",
+     "source": "https://www.ndtv.com/world-news/pakistan-bus-crash-kills-19-514246"
+    }
+   ]
+  },
+  {
+   "id": "gujrat",
+   "en": "Gujrat",
+   "ur": "گجرات",
+   "at": [
+    74.08,
+    32.57
+   ],
+   "crashes": [
+    {
+     "date": "2013-05-25",
+     "killed": 17,
+     "injured": 7,
+     "kind": "fire",
+     "source": "https://www.bbc.co.uk/news/world-asia-22664819"
+    }
+   ]
+  },
+  {
+   "id": "nawabshah",
+   "en": "Nawabshah",
+   "ur": "نوابشاہ",
+   "at": [
+    68.41,
+    26.24
+   ],
+   "crashes": [
+    {
+     "date": "2014-01-15",
+     "killed": 20,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://apnews.com/article/a542b2e833cd42329aa2466490a6d661"
+    }
+   ]
+  },
+  {
+   "id": "pano-aqil",
+   "en": "Pano Aqil",
+   "ur": "پنوعاقل",
+   "at": [
+    69.12,
+    27.85
+   ],
+   "crashes": [
+    {
+     "date": "2014-04-20",
+     "killed": 36,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://america.aljazeera.com/articles/2014/4/20/road-accident-kills36insouthernpakistan.html"
+    }
+   ]
+  },
+  {
+   "id": "khairpur",
+   "en": "Khairpur",
+   "ur": "خیرپور",
+   "at": [
+    68.77,
+    27.53
+   ],
+   "crashes": [
+    {
+     "date": "2026-02-15",
+     "killed": 11,
+     "injured": 10,
+     "kind": "collision",
+     "source": "https://www.dawn.com/news/1973537"
+    },
+    {
+     "date": "2025-02-15",
+     "killed": 12,
+     "injured": 15,
+     "kind": null,
+     "source": "https://www.brecorder.com/news/40348281/urs-in-sehwan-18-devotees-die-in-khairpur-nawabshah-road-accidents"
+    },
+    {
+     "date": "2017-11-20",
+     "killed": 20,
+     "injured": 3,
+     "kind": "collision",
+     "source": "https://apnews.com/article/775dc679c9f34fb38c7bfb220243eee2"
+    },
+    {
+     "date": "2014-11-11",
+     "killed": 56,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://www.dawn.com/news/1143728/at-least-58-killed-in-accident-near-sukkur"
+    }
+   ]
+  },
+  {
+   "id": "karachi",
+   "en": "Karachi",
+   "ur": "کراچی",
+   "at": [
+    67.12,
+    24.93
+   ],
+   "crashes": [
+    {
+     "date": "2022-10-12",
+     "killed": 18,
+     "injured": null,
+     "kind": "fire",
+     "source": "https://apnews.com/article/floods-pakistan-fires-karachi-25e9e2988b2970757cf0a8e17ee10e19"
+    },
+    {
+     "date": "2015-01-10",
+     "killed": 62,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://www.dispatch.com/content/stories/national_world/2015/01/12/bus-oil-tanker-crash-leaves-at-least-62-dead.html"
+    }
+   ]
+  },
+  {
+   "id": "m9-gadap",
+   "en": "M-9 motorway, near Karachi",
+   "ur": "موٹروے ایم 9، کراچی کے قریب",
+   "at": [
+    67.45,
+    25.1
+   ],
+   "crashes": [
+    {
+     "date": "2026-02-13",
+     "killed": 13,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://www.dawn.com/news/1973171/death-toll-in-m9-motorway-crash-rises-to-13-after-child-succumbs-to-injuries"
+    },
+    {
+     "date": "2020-09-26",
+     "killed": 15,
+     "injured": 5,
+     "kind": "fire",
+     "source": "https://trt.global/world/article/12753249"
+    }
+   ]
+  },
+  {
+   "id": "sheikhupura",
+   "en": "Sheikhupura",
+   "ur": "شیخوپورہ",
+   "at": [
+    73.99,
+    31.71
+   ],
+   "crashes": [
+    {
+     "date": "2016-02-10",
+     "killed": 10,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://www.aljazeera.com/news/2016/2/12/six-children-among-dead-in-pakistan-road-accident"
+    }
+   ]
+  },
+  {
+   "id": "khanpur",
+   "en": "Khanpur, Rahim Yar Khan",
+   "ur": "خانپور، رحیم یار خان",
+   "at": [
+    70.68,
+    28.65
+   ],
+   "crashes": [
+    {
+     "date": "2016-10-17",
+     "killed": 24,
+     "injured": 70,
+     "kind": "collision",
+     "source": "https://www.aljazeera.com/news/2016/10/17/dozens-dead-in-bus-crash-in-pakistan"
+    }
+   ]
+  },
+  {
+   "id": "ahmedpur-east",
+   "en": "Ahmedpur East, Bahawalpur",
+   "ur": "احمد پور شرقیہ، بہاولپور",
+   "at": [
+    71.26,
+    29.14
+   ],
+   "crashes": [
+    {
+     "date": "2017-06-25",
+     "killed": 219,
+     "injured": null,
+     "kind": "fire",
+     "source": "https://www.business-standard.com/article/news-ians/death-toll-in-pakistan-tanker-fire-reaches-219-117071100591_1.html"
+    }
+   ]
+  },
+  {
+   "id": "kohistan",
+   "en": "Upper Kohistan",
+   "ur": "اپر کوہستان",
+   "at": [
+    73.22,
+    35.27
+   ],
+   "crashes": [
+    {
+     "date": "2019-08-30",
+     "killed": 24,
+     "injured": 2,
+     "kind": "fall",
+     "source": "https://www.tasnimnews.com/en/news/2019/08/31/2087110/24-die-in-bus-crash-in-northern-pakistan"
+    },
+    {
+     "date": "2018-10-28",
+     "killed": 17,
+     "injured": null,
+     "kind": "fall",
+     "source": "https://www.aljazeera.com/news/2018/10/29/several-killed-as-bus-crashes-into-ravine-in-northern-pakistan"
+    }
+   ]
+  },
+  {
+   "id": "babusar",
+   "en": "Babusar Pass",
+   "ur": "درہ بابوسر",
+   "at": [
+    74.05,
+    35.15
+   ],
+   "crashes": [
+    {
+     "date": "2019-09-22",
+     "killed": 26,
+     "injured": 12,
+     "kind": "collision",
+     "source": "https://www.dawn.com/news/1506675/at-least-26-killed-dozen-injured-in-passenger-bus-accident-on-babusar-pass"
+    }
+   ]
+  },
+  {
+   "id": "killa-saifullah",
+   "en": "Killa Saifullah",
+   "ur": "قلعہ سیف اللہ",
+   "at": [
+    68.36,
+    30.7
+   ],
+   "crashes": [
+    {
+     "date": "2022-06-07",
+     "killed": 22,
+     "injured": null,
+     "kind": "fall",
+     "source": "https://apnews.com/article/pakistan-accidents-7a1814606d4e01aaa3b91f0cc130dc99"
+    },
+    {
+     "date": "2019-12-13",
+     "killed": 14,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://trt.global/world/article/12731568"
+    }
+   ]
+  },
+  {
+   "id": "farooqabad",
+   "en": "Farooqabad",
+   "ur": "فاروق آباد",
+   "at": [
+    73.83,
+    31.74
+   ],
+   "crashes": [
+    {
+     "date": "2020-07-03",
+     "killed": 20,
+     "injured": 7,
+     "kind": "train",
+     "source": "https://timesofindia.indiatimes.com/world/pakistan/20-of-sikh-family-die-in-train-van-crash-in-pakistan/articleshow/76777695.cms"
+    }
+   ]
+  },
+  {
+   "id": "narang-mandi",
+   "en": "Narang Mandi",
+   "ur": "نارنگ منڈی",
+   "at": [
+    74.51,
+    31.9
+   ],
+   "crashes": [
+    {
+     "date": "2020-11-30",
+     "killed": 13,
+     "injured": 17,
+     "kind": "collision",
+     "source": "https://www.channelnewsasia.com/asia/passenger-van-rams-bus-amid-fog-pakistan-killing-13-447801"
+    }
+   ]
+  },
+  {
+   "id": "sukkur",
+   "en": "Sukkur",
+   "ur": "سکھر",
+   "at": [
+    68.95,
+    27.71
+   ],
+   "crashes": [
+    {
+     "date": "2021-05-20",
+     "killed": 13,
+     "injured": 29,
+     "kind": "overturn",
+     "source": "https://apnews.com/article/pakistan-59b188d6f5b404b1e2c408c225b53885"
+    }
+   ]
+  },
+  {
+   "id": "khuzdar",
+   "en": "Khuzdar",
+   "ur": "خضدار",
+   "at": [
+    66.62,
+    27.8
+   ],
+   "crashes": [
+    {
+     "date": "2021-06-11",
+     "killed": 18,
+     "injured": 42,
+     "kind": "overturn",
+     "source": "https://www.aljazeera.com/news/2021/6/11/several-pilgrims-killed-after-bus-overturns-in-southwest-pakistan"
+    }
+   ]
+  },
+  {
+   "id": "dg-khan",
+   "en": "Taunsa Road, Dera Ghazi Khan",
+   "ur": "تونسہ روڈ، ڈیرہ غازی خان",
+   "at": [
+    70.64,
+    30.1
+   ],
+   "crashes": [
+    {
+     "date": "2021-07-19",
+     "killed": 33,
+     "injured": 40,
+     "kind": "collision",
+     "source": "https://www.dawn.com/news/1635997"
+    }
+   ]
+  },
+  {
+   "id": "pallandri",
+   "en": "Pallandri",
+   "ur": "پلندری",
+   "at": [
+    73.69,
+    33.72
+   ],
+   "crashes": [
+    {
+     "date": "2021-11-03",
+     "killed": 23,
+     "injured": 7,
+     "kind": "fall",
+     "source": "https://www.samaa.tv/news/2021/11/azad-kashmir-bus-plunges-into-ravine-23-killed/"
+    }
+   ]
+  },
+  {
+   "id": "rahim-yar-khan",
+   "en": "Rahim Yar Khan",
+   "ur": "رحیم یار خان",
+   "at": [
+    70.3,
+    28.42
+   ],
+   "crashes": [
+    {
+     "date": "2023-02-25",
+     "killed": 13,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://apnews.com/article/automotive-accidents-pakistan-ca54ba677dd68ffdeb9b4119c25d2cda"
+    },
+    {
+     "date": "2022-08-13",
+     "killed": 13,
+     "injured": 5,
+     "kind": "collision",
+     "source": "https://www.aa.com.tr/en/asia-pacific/13-killed-5-injured-in-pakistan-highway-crash/2660711"
+    }
+   ]
+  },
+  {
+   "id": "m5-multan",
+   "en": "M-5 motorway, near Multan",
+   "ur": "موٹروے ایم 5، ملتان کے قریب",
+   "at": [
+    71.25,
+    29.6
+   ],
+   "crashes": [
+    {
+     "date": "2022-08-16",
+     "killed": 20,
+     "injured": 6,
+     "kind": "collision",
+     "source": "https://www.aljazeera.com/news/2022/8/16/at-least-20-killed-in-pakistan-as-bus-tanker-crash-causes-fire"
+    }
+   ]
+  },
+  {
+   "id": "sehwan",
+   "en": "Near Sehwan",
+   "ur": "سیہون کے قریب",
+   "at": [
+    67.86,
+    26.42
+   ],
+   "crashes": [
+    {
+     "date": "2022-11-17",
+     "killed": 20,
+     "injured": 14,
+     "kind": "fall",
+     "source": "https://www.aljazeera.com/news/2022/11/18/bus-plunges-into-ditch-killing-20-in-flood-hit-southern-pakistan"
+    }
+   ]
+  },
+  {
+   "id": "lasbela",
+   "en": "Lasbela",
+   "ur": "لسبیلہ",
+   "at": [
+    66.31,
+    26.23
+   ],
+   "crashes": [
+    {
+     "date": "2023-01-29",
+     "killed": 41,
+     "injured": 3,
+     "kind": "fall",
+     "source": "https://www.thenews.com.pk/latest/1035403-bus-accident-in-lasbela-kills-39-injures-four"
+    }
+   ]
+  },
+  {
+   "id": "kohat",
+   "en": "Kohat",
+   "ur": "کوہاٹ",
+   "at": [
+    71.44,
+    33.59
+   ],
+   "crashes": [
+    {
+     "date": "2023-02-03",
+     "killed": 17,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://apnews.com/article/automotive-accidents-pakistan-e9178fa92ac831e05185e8159b514428"
+    }
+   ]
+  },
+  {
+   "id": "chakwal",
+   "en": "Chakwal district",
+   "ur": "ضلع چکوال",
+   "at": [
+    72.86,
+    32.93
+   ],
+   "crashes": [
+    {
+     "date": "2025-07-27",
+     "killed": 10,
+     "injured": null,
+     "kind": null,
+     "source": "https://www.deccanherald.com/world/10-killed-over-2-dozen-injured-in-road-accident-in-pakistan-3651007"
+    },
+    {
+     "date": "2023-06-17",
+     "killed": 14,
+     "injured": 20,
+     "kind": "overturn",
+     "source": "https://english.news.cn/asiapacific/20230617/85ce68cdc1974651a0ccd970cb82d27c/c.html"
+    }
+   ]
+  },
+  {
+   "id": "pindi-bhattian",
+   "en": "Pindi Bhattian, M-4 motorway",
+   "ur": "پنڈی بھٹیاں، موٹروے ایم 4",
+   "at": [
+    73.26,
+    31.88
+   ],
+   "crashes": [
+    {
+     "date": "2023-08-20",
+     "killed": 18,
+     "injured": 16,
+     "kind": "collision",
+     "source": "https://www.dawn.com/news/1771195"
+    }
+   ]
+  },
+  {
+   "id": "hub",
+   "en": "Near Hub",
+   "ur": "حب کے قریب",
+   "at": [
+    66.9,
+    25.45
+   ],
+   "crashes": [
+    {
+     "date": "2024-04-10",
+     "killed": 17,
+     "injured": 16,
+     "kind": "fall",
+     "source": "https://apnews.com/article/pakistan-bus-crash-pilgrims-baluchistan-eid-alfitr-c7fba5e976be6a11a44a3fa0e2443d38"
+    }
+   ]
+  },
+  {
+   "id": "chilas",
+   "en": "Karakoram Highway, near Chilas",
+   "ur": "شاہراہ قراقرم، چلاس کے قریب",
+   "at": [
+    74.25,
+    35.45
+   ],
+   "crashes": [
+    {
+     "date": "2024-05-03",
+     "killed": 21,
+     "injured": 21,
+     "kind": "fall",
+     "source": "https://www.dawn.com/news/1831333"
+    }
+   ]
+  },
+  {
+   "id": "washuk",
+   "en": "Washuk",
+   "ur": "واشک",
+   "at": [
+    64.81,
+    27.72
+   ],
+   "crashes": [
+    {
+     "date": "2024-05-29",
+     "killed": 29,
+     "injured": 22,
+     "kind": "fall",
+     "source": "https://apnews.com/article/pakistan-bus-accident-baluchistan-killed-140801bd984786c92af7bb5ed3c5b7b8"
+    }
+   ]
+  },
+  {
+   "id": "neelum",
+   "en": "Neelum Valley",
+   "ur": "وادی نیلم",
+   "at": [
+    73.91,
+    34.59
+   ],
+   "crashes": [
+    {
+     "date": "2024-07-10",
+     "killed": 14,
+     "injured": 1,
+     "kind": "fall",
+     "source": "https://apnews.com/article/pakistan-jeep-falls-ravine-kashmir-c5cd1caa0a1f902eb3767779fac3a636"
+    }
+   ]
+  },
+  {
+   "id": "makran-coast",
+   "en": "Makran Coastal Highway",
+   "ur": "مکران کوسٹل ہائی وے",
+   "at": [
+    65.55,
+    25.42
+   ],
+   "crashes": [
+    {
+     "date": "2026-01-17",
+     "killed": 10,
+     "injured": 36,
+     "kind": null,
+     "source": "https://apnews.com/article/pakistan-fatal-road-crashes-bus-truck-007a13967e53d0ac48adb69f11b27504"
+    },
+    {
+     "date": "2024-08-25",
+     "killed": 12,
+     "injured": 32,
+     "kind": "fall",
+     "source": "https://apnews.com/article/pakistan-iran-bus-accident-pilgrms-baluchistan-dda87547d3e8a9eac2fe93e9f5bd4533"
+    }
+   ]
+  },
+  {
+   "id": "azad-pattan",
+   "en": "Azad Pattan, near Kahuta",
+   "ur": "آزاد پتن، کہوٹہ کے قریب",
+   "at": [
+    73.58,
+    33.73
+   ],
+   "crashes": [
+    {
+     "date": "2024-08-25",
+     "killed": 24,
+     "injured": null,
+     "kind": "fall",
+     "source": "https://apnews.com/article/pakistan-iran-bus-accident-pilgrms-baluchistan-dda87547d3e8a9eac2fe93e9f5bd4533"
+    }
+   ]
+  },
+  {
+   "id": "thalichi",
+   "en": "Thalichi Bridge, Diamer",
+   "ur": "تھلیچی پل، دیامر",
+   "at": [
+    74.6,
+    35.56
+   ],
+   "crashes": [
+    {
+     "date": "2024-11-12",
+     "killed": 26,
+     "injured": 1,
+     "kind": "water",
+     "source": "https://www.dawn.com/news/1872001"
+    }
+   ]
+  },
+  {
+   "id": "fateh-jang",
+   "en": "Fateh Jang",
+   "ur": "فتح جنگ",
+   "at": [
+    72.64,
+    33.57
+   ],
+   "crashes": [
+    {
+     "date": "2024-12-30",
+     "killed": 11,
+     "injured": 7,
+     "kind": "overturn",
+     "source": "https://apnews.com/article/pakistan-speeding-bus-highway-accidents-83e8bcef3bc9ce2ca8531487a991ef0c"
+    }
+   ]
+  },
+  {
+   "id": "karak",
+   "en": "Karak, Indus Highway",
+   "ur": "کرک، انڈس ہائی وے",
+   "at": [
+    71.09,
+    33.12
+   ],
+   "crashes": [
+    {
+     "date": "2025-04-15",
+     "killed": 10,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://www.samaa.tv/2087331794-ten-killed-in-karak-van-truck-collision-on-indus-highway"
+    },
+    {
+     "date": "2025-01-11",
+     "killed": 10,
+     "injured": 15,
+     "kind": "collision",
+     "source": "https://dunyanews.tv/en/Pakistan/861823-ten-killed-15-injured-as-truck-crashes-into-passenger-vehicle-in-kara"
+    }
+   ]
+  },
+  {
+   "id": "jamshoro",
+   "en": "Jamshoro district",
+   "ur": "ضلع جامشورو",
+   "at": [
+    68.26,
+    25.43
+   ],
+   "crashes": [
+    {
+     "date": "2025-04-22",
+     "killed": 13,
+     "injured": 20,
+     "kind": null,
+     "source": "https://apnews.com/article/pakistan-truck-road-accident-sindh-province-7c665e6053b73b3ebdb63aa22c1c540b"
+    }
+   ]
+  },
+  {
+   "id": "di-khan",
+   "en": "Dera Ismail Khan",
+   "ur": "ڈیرہ اسماعیل خان",
+   "at": [
+    70.9,
+    31.83
+   ],
+   "crashes": [
+    {
+     "date": "2025-09-26",
+     "killed": 11,
+     "injured": 3,
+     "kind": null,
+     "source": "https://pajhwok.com/2025/09/26/11-killed-in-dera-ismail-khan-traffic-accident/"
+    }
+   ]
+  },
+  {
+   "id": "swat",
+   "en": "Swat",
+   "ur": "سوات",
+   "at": [
+    72.2,
+    34.72
+   ],
+   "crashes": [
+    {
+     "date": "2025-10-16",
+     "killed": 15,
+     "injured": 8,
+     "kind": "overturn",
+     "source": "https://www.dawn.com/news/1949291/15-of-a-family-dead-8-injured-as-truck-overturns-in-swat-rescue-service"
+    }
+   ]
+  },
+  {
+   "id": "sargodha",
+   "en": "Sargodha",
+   "ur": "سرگودھا",
+   "at": [
+    72.67,
+    32.08
+   ],
+   "crashes": [
+    {
+     "date": "2026-01-17",
+     "killed": 14,
+     "injured": 9,
+     "kind": "water",
+     "source": "https://apnews.com/article/pakistan-fatal-road-crashes-bus-truck-007a13967e53d0ac48adb69f11b27504"
+    }
+   ]
+  },
+  {
+   "id": "mardan",
+   "en": "Near Mardan",
+   "ur": "مردان کے قریب",
+   "at": [
+    72.03,
+    34.2
+   ],
+   "crashes": [
+    {
+     "date": "2026-05-25",
+     "killed": 17,
+     "injured": 5,
+     "kind": "collision",
+     "source": "https://apnews.com/article/pakistan-deadly-road-accident-northwest-1d5faec634cddea08fe62c0e728c637e"
+    }
+   ]
+  },
+  {
+   "id": "murree",
+   "en": "Murree Expressway",
+   "ur": "مری ایکسپریس وے",
+   "at": [
+    73.37,
+    33.87
+   ],
+   "crashes": [
+    {
+     "date": "2026-06-10",
+     "killed": 10,
+     "injured": 13,
+     "kind": "fall",
+     "source": "https://www.arabnews.pk/node/2646642/pakistan"
+    }
+   ]
+  },
+  {
+   "id": "dhana-sar",
+   "en": "Dhana Sar, Zhob",
+   "ur": "دھانہ سر، ژوب",
+   "at": [
+    69.95,
+    31.42
+   ],
+   "crashes": [
+    {
+     "date": "2026-07-03",
+     "killed": 40,
+     "injured": 8,
+     "kind": "fall",
+     "source": "https://www.aljazeera.com/news/2026/7/3/at-least-40-killed-in-passenger-bus-crash-in-southwest-pakistan"
+    }
+   ]
+  },
+  {
+   "id": "rajanpur",
+   "en": "Rajanpur, Indus Highway",
+   "ur": "راجن پور، انڈس ہائی وے",
+   "at": [
+    70.15,
+    28.9
+   ],
+   "crashes": [
+    {
+     "date": "2026-10-21",
+     "killed": 11,
+     "injured": 30,
+     "kind": "overturn",
+     "source": "https://www.brecorder.com/news/40445329"
+    }
+   ]
+  },
+  {
+   "id": "n25",
+   "en": "N-25 highway, Balochistan",
+   "ur": "قومی شاہراہ این 25، بلوچستان",
+   "at": [
+    66.62,
+    25.8
+   ],
+   "crashes": [
+    {
+     "date": "2026-10-23",
+     "killed": 12,
+     "injured": 20,
+     "kind": "collision",
+     "source": "https://english.news.cn/asiapacific/20261023/b0a9671a76684887a2ca8d913fdc35fa/c.html"
+    }
+   ]
+  },
+  {
+   "id": "pakpattan",
+   "en": "Pakpattan district",
+   "ur": "ضلع پاکپتن",
+   "at": [
+    73.38,
+    30.34
+   ],
+   "crashes": [
+    {
+     "date": "2026-11-05",
+     "killed": 11,
+     "injured": 33,
+     "kind": "collision",
+     "source": "https://apnews.com/article/pakistan-passenger-bus-truck-accident-punjab-province-6fdc57a6e561f283c48cded6759956ea"
+    }
+   ]
+  },
+  {
+   "id": "toba-tek-singh",
+   "en": "Toba Tek Singh",
+   "ur": "ٹوبہ ٹیک سنگھ",
+   "at": [
+    72.48,
+    30.97
+   ],
+   "crashes": [
+    {
+     "date": "2026-11-26",
+     "killed": 11,
+     "injured": null,
+     "kind": "collision",
+     "source": "https://tribune.com.pk/story/2642571/eleven-of-a-family-killed-in-car-tractor-trolley-collision"
+    }
+   ]
+  }
+ ]
+}

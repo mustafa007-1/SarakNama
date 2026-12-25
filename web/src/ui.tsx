@@ -3,12 +3,12 @@ import { type Loaded } from './data';
 import { useT } from './i18n';
 
 /** One choice out of a few. Real radio buttons, so the keyboard and screen readers work. */
-export function Choice<X extends string | number>({ label, value, options, onChange, wide }: { label: string; value: X; options: [X, string][]; onChange: (v: X) => void; wide?: boolean }) {
+export function Choice<X extends string | number>({ label, value, options, onChange, quiet }: { label: string; value: X; options: [X, string][]; onChange: (v: X) => void; /** the label is for screen readers only */ quiet?: boolean }) {
   const name = useId();
   return (
-    <fieldset className={`field${wide ? ' wide' : ''}`}>
-      <legend>{label}</legend>
-      <div className="choice">
+    <fieldset className="field">
+      <legend className={quiet ? 'sr' : undefined}>{label}</legend>
+      <div className="choice" style={{ '--n': options.length, '--i': options.findIndex(([v]) => v === value) } as React.CSSProperties}>
         {options.map(([v, text]) => (
           <label key={v}>
             <input type="radio" name={name} checked={v === value} onChange={() => onChange(v)} />

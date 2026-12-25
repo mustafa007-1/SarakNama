@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { AGES, CAUSES, type Crash, VEHICLES, type Vehicle, WEATHERS } from './model/features';
 
-export const PAGES = ['check', 'brake', 'map', 'patterns', 'data'] as const;
+export const PAGES = ['home', 'globe', 'check', 'brake', 'map', 'patterns', 'data'] as const;
 export type Page = (typeof PAGES)[number];
 
 const listeners = new Set<() => void>();
@@ -12,11 +12,14 @@ const subscribe = (f: () => void) => {
   return () => void listeners.delete(f);
 };
 
+/** The tabs. The globe and the flat map belong to Home. */
+export const TABS = ['home', 'check', 'brake', 'patterns', 'data'] as const;
+
 /** The address holds the page and its choices: #/check?v=motorbike,truck&h=22 */
 export function useRoute(): { page: Page; query: string } {
   const hash = useSyncExternalStore(subscribe, () => location.hash);
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');
-  return { page: (PAGES as readonly string[]).includes(path) ? (path as Page) : 'check', query };
+  return { page: (PAGES as readonly string[]).includes(path) ? (path as Page) : 'home', query };
 }
 
 /** Changes the choices without adding a step to the Back button. */
@@ -52,4 +55,11 @@ export function queryToCrash(query: string): Crash {
     weather: one('w', WEATHERS, USUAL.weather), age: one('a', AGES, USUAL.age), female: q.get('s') === 'f', cause: one('c', CAUSES, USUAL.cause), people: whole('p', 1, 3, USUAL.people),
     vehicles: Object.keys(vehicles).length ? vehicles : USUAL.vehicles,
   };
+}
+
+/** What the globe shows: #/globe?show=districts&at=Lahore */
+export const homeQuery = ({ layer, at }: { layer: 'crashes' | 'districts'; at: string | null }) => [layer === 'districts' && 'show=districts', at && `at=${encodeURIComponent(at)}`].filter(Boolean).join('&');
+export function readHome(query: string): { layer: 'crashes' | 'districts'; at: string | null } {
+  const q = new URLSearchParams(query);
+  return { layer: q.get('show') === 'districts' ? 'districts' : 'crashes', at: q.get('at') };
 }
